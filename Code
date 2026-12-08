@@ -1,0 +1,15 @@
+#!/bin/bash
+DEST="$HOME/backups"
+LOG="$DEST/backup.log"
+STAMP=$(date +%Y%m%d_%H%M%S)
+FILE="$DEST/projects_$STAMP.tar.gz"
+
+mkdir -p "$DEST"
+
+if tar -czf "$FILE" -C "$HOME" projects; then
+    STATUS="SUCCESS"
+else
+    STATUS="FAILED"
+fi
+
+echo "$(date '+%Y-%m-%d %H:%M:%S') $STATUS $FILE" >> "$LOG"
